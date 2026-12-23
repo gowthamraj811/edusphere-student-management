@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import "./Students.css";
 
-const API_URL = "http://localhost:5000/api/students";
+const API_URL = "https://edusphere-backend-pizg.onrender.com/api/students";
 
 function Students() {
   const [students, setStudents] = useState([]);
