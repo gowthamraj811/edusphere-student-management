@@ -23,9 +23,8 @@ import {
   ResponsiveContainer
 } from "recharts";
 
-const API_URL = "http://localhost:5000/api/students";
-const ATTENDANCE_URL = "http://localhost:5000/api/attendance";
-
+const API_URL = "https://edusphere-backend-pi2g.onrender.com/api/students";
+const ATTENDANCE_URL = "https://edusphere-backend-pi2g.onrender.com/api/attendance";
 function Dashboard() {
   const [students, setStudents] = useState([]);
   const [attendanceRecords, setAttendanceRecords] = useState([]);

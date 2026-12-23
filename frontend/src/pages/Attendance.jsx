@@ -1,6 +1,7 @@
 
-
 import React, { useEffect, useState } from "react";
+
+const API_URL = "https://edusphere-backend-pi2g.onrender.com";
 
 function Attendance() {
   const [students, setStudents] = useState([]);
@@ -9,21 +10,33 @@ function Attendance() {
     new Date().toISOString().split("T")[0]
   );
 
+  // Fetch students
   useEffect(() => {
-    fetch("http://localhost:5000/api/students")
-      .then((res) => res.json())
+    fetch(`${API_URL}/api/students`)
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to fetch students");
+        return res.json();
+      })
       .then((data) => setStudents(data))
       .catch((err) => console.error(err));
   }, []);
 
+  // Fetch attendance
   useEffect(() => {
-    fetch("http://localhost:5000/api/attendance")
-      .then((res) => res.json())
+    fetch(`${API_URL}/api/attendance`)
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to fetch attendance");
+        return res.json();
+      })
       .then((records) => {
         const savedAttendance = {};
 
         records.forEach((record) => {
-          if (record.date === date && record.student) {
+          if (
+            record.date &&
+            record.date.split("T")[0] === date &&
+            record.student
+          ) {
             savedAttendance[record.student._id] = record.status;
           }
         });
@@ -33,22 +46,20 @@ function Attendance() {
       .catch((err) => console.error(err));
   }, [date]);
 
+  // Mark attendance
   const markAttendance = async (id, status) => {
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/attendance",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            student: id,
-            date: date,
-            status: status,
-          }),
-        }
-      );
+      const response = await fetch(`${API_URL}/api/attendance`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          student: id,
+          date: date,
+          status: status,
+        }),
+      });
 
       if (!response.ok) {
         throw new Error("Failed to save attendance");
