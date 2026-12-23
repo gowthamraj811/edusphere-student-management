@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 
-const API_URL = "https://edusphere-backend-pi2g.onrender.com";
+const API_URL = "https://edusphere-backend-pizg.onrender.com";
 
 function Attendance() {
   const [students, setStudents] = useState([]);

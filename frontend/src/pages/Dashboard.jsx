@@ -24,7 +24,7 @@ import {
 } from "recharts";
 
 const API_URL = "https://edusphere-backend-pi2g.onrender.com/api/students";
-const ATTENDANCE_URL = "https://edusphere-backend-pi2g.onrender.com/api/attendance";
+const ATTENDANCE_URL = "https://edusphere-backend-pizg.onrender.com/api/attendance";
 function Dashboard() {
   const [students, setStudents] = useState([]);
   const [attendanceRecords, setAttendanceRecords] = useState([]);
